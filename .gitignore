@@ -1,0 +1,23 @@
+# Virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+
+# Generated datasets
+data/raw/*
+data/processed/*
+
+# Generated models
+*.pkl
+*.joblib
+
+# IDE settings
+.vscode/
