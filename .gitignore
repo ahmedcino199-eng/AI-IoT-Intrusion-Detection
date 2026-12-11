@@ -25,3 +25,8 @@ data/processed/*
 data/interim/*
 .venv/
 .DS_Store
+
+# Keep the empty data folders in the repo (but not the data inside them)
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
