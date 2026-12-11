@@ -21,3 +21,7 @@ data/processed/*
 
 # IDE settings
 .vscode/
+# Added for this project
+data/interim/*
+.venv/
+.DS_Store
