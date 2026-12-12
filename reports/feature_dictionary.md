@@ -46,13 +46,14 @@ Columns in file order (40 = 39 features + Label). All 63 files share this header
 | 34 | AVG | float64 | Average packet length | paper | Identical to Tot size in all rows. Proposed: keep ONE of the pair |
 | 35 | Std | float64 | Standard deviation of packet length | paper | Include; 670 missing (all rows with Number = 1) |
 | 36 | Tot size | float64 | Described by the paper as "packet's length" | paper | Identical to AVG in all rows. Proposed: exclude as duplicate (decide in Stage 4) |
-| 37 | IAT | float64 | Time difference between packets | paper | Include; units unclear (paper's table scale does not match our data) |
+| 37 | IAT | float64 | Time difference between packets, averaged over the window | paper | Include. Full-data range is -0.0178 to 78,612 (mean about 0.01), which does NOT match the paper's table (mean about 83 million), so units are unknown. Contains negative values (cause not yet investigated). Exactly 0 in 311 rows, all of which have infinite Rate |
 | 38 | Number | int64 | Number of packets in the window | paper | REVIEW: window size differs by attack group, so it may reveal the label. Test in Stage 3 before deciding |
-| 39 | Variance | float64 | Variance of packet lengths (paper's wording is unclear) | paper + inference | Appears to equal Std squared (maxima match; same 670 rows missing). Verify before deciding on redundancy |
+| 39 | Variance | float64 | Variance of packet lengths | paper + verified | Equals Std squared in all 45,018,564 rows where both are present (tolerance 1e-6), so it is redundant with Std. Proposed: keep ONE of Std/Variance; decide in Stage 4 |
 | 40 | Label | object | Traffic category (34 values: BENIGN + 33 attacks) | paper | TARGET. Never an input feature |
 
 ## Summary of proposed exclusions (none applied yet)
 - **Label:** target, not an input.
 - **LLC** and **Tot size:** exact duplicates of IPv and AVG in every row.
-- **Under review, not excluded:** Number (possible label leakage), Variance (possibly Std squared).
+- **Duplicate by calculation:** Variance equals Std squared in every row. Proposed: keep one of the two.
+- **Under review, not excluded:** Number (possible label leakage); IAT (negative values, unclear units).
 - The nearly constant columns (ece/cwr flags, Telnet, SMTP, IRC, IGMP, DHCP) stay. They are rare, but they might be what identifies a rare attack class.
