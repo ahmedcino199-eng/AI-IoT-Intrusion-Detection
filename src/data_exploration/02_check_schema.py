@@ -36,6 +36,7 @@ for name in mismatched:
     print(f"  MISMATCH: {name}")
 
 print(f"\nTotal rows across files: {sum(rows_per_file.values()):,}")
+print(f"Rows with a missing Label: {sum(rows_per_file.values()) - int(label_counts.sum()):,}")
 print(f"Distinct labels: {len(label_counts)}")
 
 untidy = [lbl for lbl in label_counts.index if lbl != lbl.strip()]

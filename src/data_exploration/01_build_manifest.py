@@ -33,7 +33,7 @@ for path in sorted(RAW_DIR.rglob("*")):
 
 OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
 with open(OUT_FILE, "w", newline="") as f:
-    writer = csv.DictWriter(f, fieldnames=rows[0].keys())
+    writer = csv.DictWriter(f, fieldnames=rows[0].keys(), lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)
 
