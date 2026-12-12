@@ -1,0 +1,40 @@
+column,whole_numbers_only,cells_with_decimals
+Header_Length,False,11981216
+Protocol Type,True,0
+Time_To_Live,False,11879700
+Rate,False,45008065
+fin_flag_number,False,1972047
+syn_flag_number,False,4900895
+rst_flag_number,False,2434574
+psh_flag_number,False,5030078
+ack_flag_number,False,7820205
+ece_flag_number,False,32057
+cwr_flag_number,False,13946
+ack_count,True,0
+syn_count,True,0
+fin_count,True,0
+rst_count,True,0
+HTTP,False,1877173
+HTTPS,False,4910078
+DNS,False,2742490
+Telnet,False,36765
+SMTP,False,36659
+SSH,False,138412
+IRC,False,43070
+TCP,False,8111355
+UDP,False,7694686
+DHCP,False,249326
+ARP,False,4403015
+ICMP,False,3699461
+IGMP,False,29767
+IPv,False,4403015
+LLC,False,4403015
+Tot sum,True,0
+Min,True,0
+Max,True,0
+AVG,False,11383067
+Std,False,11711616
+Tot size,False,11383067
+IAT,False,45018923
+Number,True,0
+Variance,False,11697467
