@@ -6,16 +6,20 @@ Student 2 confirmation is not recorded here; add it when received.
 | # | Decision | Status | Reason / consequence |
 |---|---|---|---|
 | 1 | Classification objective: multiclass (not binary) | Decided by Student 1 | Matches the project direction in the brief. Base label is the 34-class `Label`. An 8-class family column (benign + 7 categories) will be added in Stage 5 so either setup can be used. Which multiclass variant Student 2 trains on: to confirm |
-| 2 | Remove exact duplicate rows (same 39 features and same label) before the train/test split | Decided by Student 1 | 24,013,505 rows (53.34%) are exact duplicates. Keeping them would put identical rows in both train and test and inflate scores. The raw files stay untouched; duplicates are removed only in the cleaned dataset |
+| 2 | Remove exact duplicate rows (same 39 features and same label) before the train/test split | APPLIED | 24,013,091 duplicates removed after the invalid-row rules (first occurrence kept); 21,005,150 rows remain. Raw files untouched; output in `data/interim/cleaned/`. Script: `src/preprocessing/01_clean_dataset.py` |
 | 3 | Column `Number`: Option C, one dataset with two feature lists (all features / all features except `Number`) | Decided by Student 1 | `Number` (packets per window) almost identifies the label group (10 vs 100). Training with and without it shows how much the shortcut helps. Possibly Tot sum and the four `_count` columns carry the same signal; untested |
-| 4 | Conflicting rows (same features, different labels): KEEP all, document the accuracy ceiling | Decided by Student 1 | Dropping them would remove most of several flood classes and distort class balance; merging labels would change the objective. Consequence: for identical inputs a model can only be right about one label, so accuracy on the affected classes has a built-in ceiling. The ceiling will be computed on the cleaned, de-duplicated data and reported in the Stage 4 report |
-| 5 | Redundant columns (IPv, LLC = 1 - ARP; Tot size = AVG; Variance = Std squared) | PENDING (Stage 4) | Proposed: keep ARP, AVG, Std |
-| 6 | The nine truncated last rows (Label missing) | PENDING (Stage 4) | |
-| 7 | 991 infinite Rate values | PENDING (Stage 4) | |
-| 8 | 670 rows with missing Std and Variance (all Number = 1) | PENDING (Stage 4) | |
-| 9 | 2 negative IAT rows | PENDING (Stage 4) | |
+| 4 | Conflicting rows (same features, different labels): KEEP all, document the accuracy ceiling | APPLIED | After de-duplication, 1,152,562 rows (5.49%) share their features with another label; 622,737 errors are unavoidable for a model that gives one label per feature vector, so the accuracy ceiling is about 97.04% (computed on all cleaned rows before any split). About 99.5% of the conflicting rows are in seven DoS/DDoS flood classes |
+| 5 | Redundant columns (IPv, LLC = 1 - ARP; Tot size = AVG; Variance = Std squared) | PENDING | Proposed: keep all 39 columns in the cleaned files and exclude IPv, LLC, Tot size and Variance only when building X in Stage 5 (keep ARP, AVG, Std) |
+| 6 | The nine truncated last rows (Label missing) | APPLIED | Dropped (9 rows): cut off and unusable |
+| 7 | 991 infinite Rate values | APPLIED | Dropped: models and scalers cannot use infinity; no class lost more than 0.04% |
+| 8 | 670 rows with missing Std and Variance (all Number = 1) | APPLIED (no effect) | The rule "fill with 0" is in the script, but it filled 0 rows: all 670 rows were already removed by decision 7, which suggests (not directly verified) that they were part of the 991 infinite-Rate rows |
+| 9 | 2 negative IAT rows | APPLIED | Dropped: a negative time difference is invalid and the true value is unknown |
+
+## Cleaning result (`reports/cleaning_summary.csv`, `reports/cleaning_counts_by_label.csv`)
+- 45,019,243 raw rows -> 45,019,234 (drop 9) -> 45,018,243 (drop 991) -> 45,018,241 (drop 2) -> 21,005,150 (drop 24,013,091 duplicates).
+- Class balance after cleaning: BENIGN is 4.99% of rows. Largest class DDOS-UDP_FLOOD (1,964,152) vs smallest UPLOADING_ATTACK (1,196): about 1,640 to 1.
 
 ## Notes
 - Duplicates are identified on all 39 features including `Number`. Rows that differ only in `Number` are not duplicates, so a few near-duplicates may remain in the without-`Number` feature list.
-- After de-duplication, class proportions change (for example BENIGN rises from about 2.3% to roughly 5% of rows). The cleaning script will report the exact numbers.
-- Conflicts after de-duplication: each (feature vector, label) pair survives once, so conflicting vectors still appear once per label they carry.
+- De-duplication keeps the first occurrence in file order, so later files are thinner than earlier ones. File order must not be used for splitting; Stage 6 shuffles all rows.
+- Conflicting vectors survive de-duplication once per label they carry.
