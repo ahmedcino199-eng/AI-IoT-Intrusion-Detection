@@ -1,0 +1,41 @@
+column,kind,in_with_number,in_without_number
+Header_Length,scaled numeric,True,True
+Time_To_Live,scaled numeric,True,True
+Rate,scaled numeric,True,True
+fin_flag_number,scaled numeric,True,True
+syn_flag_number,scaled numeric,True,True
+rst_flag_number,scaled numeric,True,True
+psh_flag_number,scaled numeric,True,True
+ack_flag_number,scaled numeric,True,True
+ece_flag_number,scaled numeric,True,True
+cwr_flag_number,scaled numeric,True,True
+ack_count,scaled numeric,True,True
+syn_count,scaled numeric,True,True
+fin_count,scaled numeric,True,True
+rst_count,scaled numeric,True,True
+HTTP,scaled numeric,True,True
+HTTPS,scaled numeric,True,True
+DNS,scaled numeric,True,True
+Telnet,scaled numeric,True,True
+SMTP,scaled numeric,True,True
+SSH,scaled numeric,True,True
+IRC,scaled numeric,True,True
+TCP,scaled numeric,True,True
+UDP,scaled numeric,True,True
+DHCP,scaled numeric,True,True
+ARP,scaled numeric,True,True
+ICMP,scaled numeric,True,True
+IGMP,scaled numeric,True,True
+Tot sum,scaled numeric,True,True
+Min,scaled numeric,True,True
+Max,scaled numeric,True,True
+AVG,scaled numeric,True,True
+Std,scaled numeric,True,True
+IAT,scaled numeric,True,True
+Number,scaled numeric,True,False
+Protocol Type_0,one-hot Protocol Type,True,True
+Protocol Type_1,one-hot Protocol Type,True,True
+Protocol Type_2,one-hot Protocol Type,True,True
+Protocol Type_6,one-hot Protocol Type,True,True
+Protocol Type_17,one-hot Protocol Type,True,True
+Protocol Type_47,one-hot Protocol Type,True,True
