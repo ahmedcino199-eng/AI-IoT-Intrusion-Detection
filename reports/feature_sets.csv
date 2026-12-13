@@ -1,0 +1,40 @@
+feature,role,excluded_redundant,in_with_number,in_without_number
+Header_Length,numeric,False,True,True
+Protocol Type,categorical,False,True,True
+Time_To_Live,numeric,False,True,True
+Rate,numeric,False,True,True
+fin_flag_number,numeric,False,True,True
+syn_flag_number,numeric,False,True,True
+rst_flag_number,numeric,False,True,True
+psh_flag_number,numeric,False,True,True
+ack_flag_number,numeric,False,True,True
+ece_flag_number,numeric,False,True,True
+cwr_flag_number,numeric,False,True,True
+ack_count,numeric,False,True,True
+syn_count,numeric,False,True,True
+fin_count,numeric,False,True,True
+rst_count,numeric,False,True,True
+HTTP,numeric,False,True,True
+HTTPS,numeric,False,True,True
+DNS,numeric,False,True,True
+Telnet,numeric,False,True,True
+SMTP,numeric,False,True,True
+SSH,numeric,False,True,True
+IRC,numeric,False,True,True
+TCP,numeric,False,True,True
+UDP,numeric,False,True,True
+DHCP,numeric,False,True,True
+ARP,numeric,False,True,True
+ICMP,numeric,False,True,True
+IGMP,numeric,False,True,True
+IPv,numeric,True,False,False
+LLC,numeric,True,False,False
+Tot sum,numeric,False,True,True
+Min,numeric,False,True,True
+Max,numeric,False,True,True
+AVG,numeric,False,True,True
+Std,numeric,False,True,True
+Tot size,numeric,True,False,False
+IAT,numeric,False,True,True
+Number,numeric,False,True,False
+Variance,numeric,True,False,False
