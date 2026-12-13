@@ -5,7 +5,8 @@ Rules (see reports/decisions.md), applied in this order:
   2. Drop rows where Rate is +infinity.
   3. Drop rows where IAT is negative.
   4. Fill missing Std and Variance with 0 (rows where Number = 1).
-  5. Drop exact duplicates: same 39 feature values and same Label; first occurrence kept.
+  5. Drop duplicates: rows with the same Label and the same values in the 34 model-input
+     columns (features.FEATURE_SETS["without_number"], compared as float32); first kept.
 No columns are dropped here. Raw files are never modified.
 
 Pass 1 cleans each file and hashes every row to decide which rows to keep.
@@ -13,11 +14,16 @@ Pass 2 re-reads each file, re-applies rules 1-4 and writes only the kept rows.
 
 Run from the project root:  python src/preprocessing/01_clean_dataset.py
 """
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).parent))
+from features import FEATURE_SETS
+
+KEY_COLUMNS = FEATURE_SETS["without_number"]  # duplicates are judged on what a model sees
 RAW_DIR = Path("data/raw")
 OUT_DIR = Path("data/interim/cleaned")
 BY_LABEL_FILE = Path("reports/cleaning_counts_by_label.csv")
@@ -64,6 +70,12 @@ def clean_file(path):
     return feats.reset_index(drop=True), lab, info
 
 
+def row_hashes(feats):
+    """One 64-bit hash per row, from the model-input columns as float32 (-0.0 becomes 0.0)."""
+    key = feats[KEY_COLUMNS].astype("float32") + np.float32(0.0)
+    return pd.util.hash_pandas_object(key, index=False).to_numpy()
+
+
 # ---------- Pass 1: clean, hash, decide which rows to keep ----------
 totals = {key: np.zeros(k, dtype=np.int64)
           for key in ("raw_by_label", "inf_by_label", "neg_by_label", "filled_by_label")}
@@ -76,8 +88,9 @@ for path in files:
     no_label += info["no_label"]
     for key in totals:
         totals[key] += info[key]
-    # "+ 0.0" turns -0.0 into 0.0 so equal values always hash equally
-    hash_parts.append(pd.util.hash_pandas_object(feats + 0.0, index=False).to_numpy())
+    hashes = row_hashes(feats)
+    assert len(hashes) == len(lab) == len(feats), f"{path.name}: hash and label lengths differ"
+    hash_parts.append(hashes)
     lab_parts.append(lab)
     print(f"pass 1: {path.name}")
 
@@ -85,6 +98,7 @@ h = np.concatenate(hash_parts)
 lab = np.concatenate(lab_parts)
 del hash_parts, lab_parts
 n = len(h)
+assert len(lab) == n, "total hash and label lengths differ"
 
 pos = np.arange(n, dtype=np.uint32)
 order = np.lexsort((pos, lab, h))       # sort by hash, then label, then original position
@@ -94,12 +108,12 @@ del h
 
 same_hash = hs[1:] == hs[:-1]
 same_pair = same_hash & (ls[1:] == ls[:-1])
-keep_sorted = np.r_[True, ~same_pair]   # first row of each (features, label) is kept
+keep_sorted = np.r_[True, ~same_pair]   # first row of each (key columns, label) is kept
 keep = np.empty(n, dtype=bool)
 keep[order] = keep_sorted               # back to original row order
 del order, same_pair
 
-# Conflicts that remain after de-duplication (same features, different labels)
+# Conflicts that remain after de-duplication (same key columns, different labels)
 group_id = np.cumsum(np.r_[True, ~same_hash]) - 1
 del same_hash
 per_vector = np.bincount(group_id[keep_sorted], minlength=int(group_id[-1]) + 1)
@@ -140,7 +154,7 @@ steps = [
     ("2 drop Rate = +inf", after_2),
     ("3 drop negative IAT", after_3),
     ("4 fill missing Std/Variance with 0 (no rows removed)", after_3),
-    ("5 drop exact duplicates", final),
+    ("5 drop duplicates (34 model-input columns as float32, same Label)", final),
 ]
 summary = pd.DataFrame(steps, columns=["step", "rows_after"])
 summary["rows_removed"] = (-summary["rows_after"].diff()).fillna(0).astype("int64")

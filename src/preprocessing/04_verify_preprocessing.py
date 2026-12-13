@@ -50,7 +50,7 @@ def scan(files, name):
         r["bad_family"] += int((df[TARGET].map(LABEL_TO_FAMILY).to_numpy() != df[FAMILY].to_numpy()).sum())
         codes = df[TARGET].map(code_of).to_numpy(dtype=np.uint8)
         by_label += np.bincount(codes, minlength=len(labels))
-        hashes.append(pd.util.hash_pandas_object(df[out_cols], index=False).to_numpy())
+        hashes.append(pd.util.hash_pandas_object(df[bundle["feature_sets_out"]["without_number"]], index=False).to_numpy())
         codes_list.append(codes)
         n += len(df)
         print(f"{name}: {p.name}")

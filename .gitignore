@@ -30,3 +30,6 @@ data/interim/*
 !data/raw/.gitkeep
 !data/interim/.gitkeep
 !data/processed/.gitkeep
+
+# Share the fitted preprocessing with Student 2 and the dashboard
+!models/preprocessor.joblib

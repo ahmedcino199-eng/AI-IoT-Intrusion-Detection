@@ -2,7 +2,7 @@ check,passed,detail
 63 cleaned files present,True,63 files
 all files have the 40 raw columns in the same order,True,0 files differ
 all 39 feature columns are float64,True,0 files differ
-total rows equal the cleaning summary,True,"21,005,150 vs expected 21,005,150"
+total rows equal the cleaning summary,True,"20,701,050 vs expected 20,701,050"
 no missing values in features,True,0 found
 no infinite values in features,True,0 found
 no negative IAT,True,0 found
