@@ -37,7 +37,7 @@
 ## 4c. Comparison with the paper's row counts
 - Source: Table 3 of Neto et al. (Sensors 2023). Script: `src/data_exploration/05_compare_with_paper.py`; output: `reports/counts_vs_paper.csv`.
 - 33 of 34 labels have 95.5% to 96.3% of the paper's rows, most at about 95.7%. Class proportions are therefore preserved, consistent with a random slice of shuffled data being absent. This is an inference.
-- Roughly 2 million rows (about 4.3%) are missing compared with the paper, assuming the VulnerabilityScan figure in the paper is a typo. The cause is NOT established. The nine truncated files (4b) are one candidate; differences between the released files and the paper are another.
+- About 4.3% of rows are missing for 33 of the 34 labels compared with the paper (roughly 2 million rows if VulnerabilityScan had the same ratio). The cause is NOT established. The nine truncated files (4b) are one candidate; differences between the released files and the paper are another.
 
 ## 4d. What the features mean (from the paper) and how they behave
 - Each row summarizes a window of packets, not a single packet: windows of 10 packets for some attacks and 100 for others, with values averaged. This explains why flag and protocol columns hold fractions.
@@ -62,7 +62,7 @@
 | The paper's Table 4 lists 47 features (including a timestamp the authors removed) | The merged files have 39 features + Label |
 | The paper's Table 5 gives statistics per feature | Several features differ greatly (Header_Length, Rate, Tot sum, IAT, count columns, Protocol Type has only whole numbers) |
 | The paper's Table 3 sums to 46,686,579 rows | We count 45,019,234 labelled rows (see 4c) |
-| The paper's Table 3 gives 37,382 rows for VulnerabilityScan | We count 357,583. Every other class is at about 0.957 of the paper's count, so the paper's figure is probably a typo (a missing digit) |
+| The paper's Table 3 gives 37,382 rows for VulnerabilityScan | We count 357,583 (about 9.6 times). Every other class is at about 0.957 of the paper's count. The paper's Recon total (354,565) is built from the 37,382 figure, so this is either an error repeated in the paper or extra rows in the released files; cause not established |
 | The paper says rows with null features were removed | 670 rows with missing values and 991 with infinite Rate remain |
 | The dataset README text mentions 169 and 309 CSV files | MERGED_CSV has 63 files (confirmed) |
 | Web folders use mixed case (e.g. DDoS-SYN_Flood) | Labels in the CSVs are UPPERCASE (DDOS-SYN_FLOOD) |

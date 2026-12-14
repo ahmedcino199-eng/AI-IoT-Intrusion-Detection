@@ -37,7 +37,7 @@ Final: 20,701,050 rows, 39 feature columns + Label. Per-label counts at every st
 - BENIGN: 1,047,237 rows (5.06%; 2.3% before cleaning).
 - Largest class DDOS-ICMP_FLOOD 1,893,531 rows; smallest UPLOADING_ATTACK 1,196 rows; ratio about 1,580 to 1 (about 5,800 to 1 before).
 - Imbalance remains large. How to handle it (class weights, resampling) is a modelling choice for Student 2.
-- Family sizes (8-class setup) are in `reports/label_mapping.csv` (counts from the first version of the cleaning; the family proportions are essentially unchanged).
+- Family sizes (8-class setup) are in `reports/label_mapping.csv` (current counts).
 
 ## 6. Remaining conflicts and the accuracy ceiling
 - 1,290,199 rows (6.23%) share their exact model-input values with a row of a different label. About 99.5% are in seven DoS/DDoS flood classes (DDOS-SYN, DDOS-UDP, DDOS-TCP, DDOS-SYNONYMOUSIP, DOS-SYN, DOS-UDP, DOS-TCP); BENIGN has 922.
@@ -56,4 +56,4 @@ The cleaned Parquet files were read back from disk and checked: 63 files; same 4
       df = pd.concat(pd.read_parquet(p) for p in sorted(Path("data/interim/cleaned").glob("*.parquet")))
 
   This needs roughly 7 GB of memory, more than an 8 GB machine has free. Use `columns=[...]` or read file by file.
-- To regenerate: `python src/preprocessing/01_clean_dataset.py` (about 10 minutes), then `02_verify_cleaning.py`.
+- To regenerate: `python src/preprocessing/01_clean_dataset.py`, then `02_verify_cleaning.py`.

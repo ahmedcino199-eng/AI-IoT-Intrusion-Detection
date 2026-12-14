@@ -72,8 +72,8 @@ All numbers come from scripts in `src/data_exploration/` run over all 63 raw fil
 ## 10. Truncated files and missing rows
 - Nine files end mid-row. They were downloaded twice and are byte-identical (same SHA-256), so the server provides them this way.
 - Compared with Table 3 of the paper, 33 of 34 labels have 95.5% to 96.3% of the paper's rows (`counts_vs_paper.csv`). Class proportions are therefore preserved, consistent with a random slice of shuffled data being absent. This is an inference.
-- VulnerabilityScan is the exception (357,583 rows vs the paper's 37,382). Every other class is at about 0.957, so the paper's figure is probably a typo (missing digit). Not confirmed.
-- With that correction, roughly 2 million rows (about 4.3%) are missing compared with the paper. The cause is not established.
+- VulnerabilityScan is the exception: 357,583 rows vs the paper's 37,382 (about 9.6 times). The paper's own Recon total (354,565) is built from the 37,382 figure, so this is either an error repeated in the paper or extra VulnerabilityScan rows in the released files. Cause not established.
+- If VulnerabilityScan had the same ratio as the other labels, roughly 2 million rows (about 4.3%) would be missing compared with the paper. The cause is not established.
 
 ## 11. Open questions and decisions for later stages
 1. Duplicates: keep, or remove before splitting? (Stage 4/6; affects class balance and leakage.)
