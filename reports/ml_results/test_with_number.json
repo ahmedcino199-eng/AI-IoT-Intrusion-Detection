@@ -1,0 +1,21 @@
+{
+  "features": "with_number",
+  "config": "more_data",
+  "test_rows": 4140209,
+  "test": {
+    "34": {
+      "accuracy": 0.7907965515750534,
+      "macro_precision": 0.733195564212618,
+      "macro_recall": 0.6376824568286791,
+      "macro_f1": 0.6490933091339824,
+      "weighted_f1": 0.7862440998447779
+    },
+    "8": {
+      "accuracy": 0.8486600555672431,
+      "macro_precision": 0.8280526821991243,
+      "macro_recall": 0.7048925308020414,
+      "macro_f1": 0.735961490294291,
+      "weighted_f1": 0.8476471494584356
+    }
+  }
+}

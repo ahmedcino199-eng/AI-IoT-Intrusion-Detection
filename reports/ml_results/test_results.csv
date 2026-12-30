@@ -1,0 +1,5 @@
+features,classes,validation_macro_f1,accuracy,macro_precision,macro_recall,macro_f1,weighted_f1
+with_number,34,0.6525,0.7908,0.7332,0.6377,0.6491,0.7862
+with_number,8,0.7369,0.8487,0.8281,0.7049,0.736,0.8476
+without_number,34,0.6505,0.7908,0.7275,0.636,0.6468,0.7863
+without_number,8,0.7358,0.8487,0.8266,0.7036,0.7343,0.8476
