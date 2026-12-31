@@ -1,0 +1,19 @@
+check,passed,detail
+schema matches the saved transformer,True,
+scikit-learn version matches the saved transformer,True,1.6.1 vs 1.6.1
+sample has every required column,True,"3,447 rows"
+sample labels are all known and all 34 are present,True,34 labels
+sample has no missing or infinite values in required columns,True,
+sample Protocol Type values were all seen in training,True,
+transform (with_number) returns the schema's columns in order,True,"shape (3447, 40)"
+transform (with_number) output is finite float32,True,
+transform (without_number) returns the schema's columns in order,True,"shape (3447, 39)"
+transform (without_number) output is finite float32,True,
+scaled columns equal (value - training mean) / training std,True,
+exactly one Protocol Type column is 1 in every row,True,
+works without the Label column,True,
+works with only the required columns,True,
+rejects an upload with a missing required column,True,
+rejects an upload with an infinite value,True,
+rejects an upload with a missing value,True,
+an unseen Protocol Type becomes all zeros instead of an error,True,

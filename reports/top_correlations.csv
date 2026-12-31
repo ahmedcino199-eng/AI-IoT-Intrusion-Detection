@@ -1,0 +1,21 @@
+feature_a,feature_b,correlation
+fin_flag_number,fin_count,0.9974337086062534
+syn_flag_number,syn_count,0.9926387701026433
+rst_flag_number,rst_count,0.9894611048878729
+fin_count,rst_count,0.9516813624216465
+fin_flag_number,rst_count,0.9484073388399442
+rst_flag_number,fin_count,0.9397766122857522
+fin_flag_number,rst_flag_number,0.9374449999260346
+Max,Std,0.9234793844690851
+psh_flag_number,ack_count,0.9038353668266341
+Header_Length,TCP,0.8955220049660841
+ece_flag_number,cwr_flag_number,0.8612085409281939
+psh_flag_number,ack_flag_number,0.7886085023671368
+ack_flag_number,ack_count,0.7760725207526689
+AVG,Std,0.7538664405820127
+Max,AVG,0.7466683796761431
+Tot sum,AVG,0.7130248027665255
+TCP,UDP,-0.627291141961977
+Time_To_Live,Number,-0.5909828913242297
+HTTPS,Number,-0.554533221168022
+Header_Length,ICMP,-0.5443052965781933
