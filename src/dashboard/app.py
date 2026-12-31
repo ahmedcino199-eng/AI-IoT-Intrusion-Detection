@@ -1,8 +1,11 @@
 import streamlit as st
 import pandas as pd
-from src.model.predictor import load_model, predict
+from src.inference.predict import Predictor
 
-MODEL_FILENAME = "intrusion_model.joblib"
+
+@st.cache_resource
+def load_model():
+    return Predictor()
 
 # Configure the dashboard page
 st.set_page_config(
@@ -169,25 +172,57 @@ if uploaded_file is not None:
             # TAB 3: AI DETECTION
             # --------------------------------
 
+            
             with detection_tab:
 
                 st.subheader("AI Intrusion Detection Results")
 
                 try:
-                    model = load_model(MODEL_FILENAME)
-
+                    model = load_model()
                     st.success("AI model loaded successfully!")
-                    st.metric("Model Status", "Connected")
 
-                except FileNotFoundError:
-                    model = None
+                    # Keep the actual Label column out of model inputs
+                    prediction_input = X.copy()
 
-                    st.info(
-                    "The AI model is not available yet. "
-                    "Please wait for the model training and export."
-                    )
+                    if st.button("Run AI Detection", type="primary"):
 
-                    st.metric("Model Status", "Not Connected")
+                        with st.spinner("Analyzing network traffic..."):
+                            results = model.predict(prediction_input)
+
+                        st.success("Detection completed successfully!")
+
+                        # Summary metrics
+                        col1, col2, col3 = st.columns(3)
+
+                        with col1:
+                            st.metric("Analyzed Records", len(results))
+
+                        with col2:
+                            st.metric(
+                                "Detected Attacks",
+                                (results["family"] != "Benign").sum()
+                            )
+
+                        with col3:
+                            st.metric(
+                                "Benign Traffic",
+                                (results["family"] == "Benign").sum()
+                            )
+
+                        st.divider()
+
+                        st.subheader("Prediction Results")
+                        st.dataframe(results, use_container_width=True)
+
+                        st.subheader("Predicted Attack Distribution")
+                        st.bar_chart(results["family"].value_counts())
+
+                except FileNotFoundError as e:
+                    st.error(f"Model files are missing: {e}")
+
+                except Exception as e:
+                    st.error(f"Detection failed: {e}")
+
 
     except Exception as e:
         st.error(f"Unable to read the uploaded CSV file: {e}")
