@@ -18,6 +18,7 @@ data/processed/*
 # Generated models
 *.pkl
 *.joblib
+/models/xgb_without_number.ubj
 
 # IDE settings
 .vscode/
